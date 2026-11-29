@@ -2,6 +2,6 @@ from django.urls import path
 from . import views
 urlpatterns = [
     path('profile/', views.index, name='index'),
-    path('list/', views.index, name='index'),
-    path('results/', views.index, name='index'),
+    path('list/', views.student_list, name='student_list'),
+    path('results/', views.student_result, name='student_result'),
 ]
