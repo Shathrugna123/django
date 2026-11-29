@@ -1,5 +1,4 @@
 from django.shortcuts import render
-from django.views.decorators.csrf import csrf_exempt
 from django.http import HttpResponse
 
 def home (request):
@@ -10,42 +9,21 @@ def home (request):
     return HttpResponse("HOME")
 
 def index (request):
-    return HttpResponse("VIEW PROFILE ")
+    return render(request,'students/profile.html')
 
 def student_list (request):
-    return HttpResponse("the student list")
+    return render(request,'students/student_list.html')
 
 def student_result (request):
-    return HttpResponse("student result")
+    return render(request,'students/results.html')
 
-@csrf_exempt
+
 
 def request_check (request):
-    if request.method == 'GET':
-        return HttpResponse('''
-<h1>Student Register</h1>
-<form method = "POST">
-<Input type="text"
-name ="student_name"
-placeholder ="enter ur name">
-<br>
-<Input type="text"
-name ="student_age"
-placeholder ="enter ur age">
-<br>
-<Input "
-name = student_mail
-type="mail"
-placeholder ="enter mail">
-
-
-<button> submit</button>
-</form>
- ''')
-    
-    elif request.method == 'POST':
-        name = request.POST.get('student_name')
-        age = request.POST.get('student_age')
-        email = request.POST.get('student_mail')
-        return HttpResponse(f"HELLO {name}, you are {age} years old and mail id {email}.")
-    return HttpResponse("request check")
+    if request.method =='GET':
+        return render(request,'students/request_check.html')
+    elif request.method =='POST':
+        name = request.POST.get('name')
+        age = request.POST.get('age')
+        email = request.POST.get('email')
+        return HttpResponse(f"Name: {name}, Age: {age}, Email: {email}")

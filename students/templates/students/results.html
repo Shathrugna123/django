@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            background-color: white;
+            width: 550px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #5b4bdb;
+        }
+
+        .details {
+            background: #f0f0ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #667eea;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2ff;
+        }
+
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+
+        .result {
+            background: #e6fff0;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .percentage {
+            color: #5b4bdb;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            color: gray;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Result</h1>
+
+        <div class="details">
+            <p><b>Name:</b> Rahul Kumar</p>
+            <p><b>Roll Number:</b> 101</p>
+            <p><b>Class:</b> B.Tech CSE</p>
+            <p><b>Semester:</b> 5th Semester</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Marks</th>
+                <th>Grade</th>
+            </tr>
+
+            <tr>
+                <td>Python</td>
+                <td>85</td>
+                <td>A</td>
+            </tr>
+
+            <tr>
+                <td>Java</td>
+                <td>78</td>
+                <td>B+</td>
+            </tr>
+
+            <tr>
+                <td>DBMS</td>
+                <td>90</td>
+                <td>A+</td>
+            </tr>
+
+            <tr>
+                <td>Mathematics</td>
+                <td>72</td>
+                <td>B</td>
+            </tr>
+
+            <tr>
+                <td>Computer Networks</td>
+                <td>88</td>
+                <td>A</td>
+            </tr>
+        </table>
+
+        <div class="result">
+            <p><b>Total Marks:</b> 413 / 500</p>
+            <p class="percentage">82.6%</p>
+            <p class="pass">RESULT: PASS</p>
+        </div>
+
+        <div class="footer">
+            <p>Congratulations! Keep Learning.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

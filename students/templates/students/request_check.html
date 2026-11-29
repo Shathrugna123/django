@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Register</title>
+</head>
+<body>
+
+    <h1>Student Register</h1>
+
+    <form method="POST">
+    {% csrf_token %}
+
+        <Input type="text" name ="name" placeholder ="enter ur name">
+<br>
+<Input type="text" name ="age" placeholder ="enter ur age">
+<br>
+<Input type="email" name ="email" placeholder ="enter ur email">
+        <button type="submit">Submit</button>
+    </form>
+
+</body>
+</html>

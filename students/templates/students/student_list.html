@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            max-width: 850px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #5b4bdb;
+        }
+
+        p {
+            text-align: center;
+            color: gray;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+        }
+
+        td {
+            padding: 13px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2ff;
+        }
+
+        tr:hover {
+            background: #e0e7ff;
+        }
+
+        .pass {
+            background: #d1fae5;
+            color: green;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .fail {
+            background: #fee2e2;
+            color: red;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Management</h1>
+        <p>Student List - 2026</p>
+
+        <table>
+            <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Marks</th>
+                <th>Result</th>
+            </tr>
+
+            <tr>
+                <td>101</td>
+                <td>Rahul</td>
+                <td>B.Tech CSE</td>
+                <td>85</td>
+                <td><span class="pass">PASS</span></td>
+            </tr>
+
+            <tr>
+                <td>102</td>
+                <td>Priya</td>
+                <td>B.Tech CSE</td>
+                <td>92</td>
+                <td><span class="pass">PASS</span></td>
+            </tr>
+
+            <tr>
+                <td>103</td>
+                <td>Arun</td>
+                <td>B.Tech AIML</td>
+                <td>35</td>
+                <td><span class="fail">FAIL</span></td>
+            </tr>
+
+            <tr>
+                <td>104</td>
+                <td>Kiran</td>
+                <td>B.Tech CSE</td>
+                <td>76</td>
+                <td><span class="pass">PASS</span></td>
+            </tr>
+
+            <tr>
+                <td>105</td>
+                <td>Divya</td>
+                <td>B.Tech AIML</td>
+                <td>28</td>
+                <td><span class="fail">FAIL</span></td>
+            </tr>
+
+        </table>
+
+        <div class="footer">
+            Total Students: 5
+        </div>
+
+    </div>
+
+</body>
+</html>
