@@ -4,5 +4,6 @@ urlpatterns = [
     path('profile/', views.index, name='index'),
     path('list/', views.student_list, name='student_list'),
     path('results/', views.student_result, name='student_result'),
-    path('request_check/', views.request_check, name='request_check')
+    path('request_check/', views.request_check, name='request_check'),
+    path('pass_fail/', views.pass_fail,name='pass_fail'),
 ]

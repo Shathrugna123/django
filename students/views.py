@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from django.http import HttpResponse
+from django.http import HttpResponse, request
 
 def home (request):
     if request.method == 'GET':
@@ -17,8 +17,6 @@ def student_list (request):
 def student_result (request):
     return render(request,'students/results.html')
 
-
-
 def request_check (request):
     if request.method =='GET':
         return render(request,'students/request_check.html')
@@ -27,3 +25,9 @@ def request_check (request):
         age = request.POST.get('age')
         email = request.POST.get('email')
         return HttpResponse(f"Name: {name}, Age: {age}, Email: {email}")
+def pass_fail (request):
+    context={
+        'name' :'dhiru',
+        'marks' : 60,
+    }
+    return render(request,'students/pass.html',context)
