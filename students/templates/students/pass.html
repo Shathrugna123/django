@@ -6,14 +6,19 @@
 <body>
     <h1>Student Results</h1>
 
-    <p>Name: {{ name }}</p>
-    <p>Marks: {{ marks }}</p>
+<p>Name: {{ name }}</p>
+<p>Marks: {{ marks }}</p>
 
-    {% if marks >= 35 %}
-        <h1>Pass</h1>
-    {% else %}
-        <h1>Fail</h1>
-    {% endif %}
+{% if marks >= 75 %}
+    <h2>Distinction</h2>
+
+{% elif marks >= 35 %}
+    <h2>Pass</h2>
+
+{% else %}
+    <h2>Fail</h2>
+
+{% endif %}
 
 </body>
 </html>

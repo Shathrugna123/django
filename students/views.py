@@ -9,10 +9,15 @@ def home (request):
     return HttpResponse("HOME")
 
 def index (request):
+    
     return render(request,'students/profile.html')
 
 def student_list (request):
-    return render(request,'students/student_list.html')
+    context={
+
+        'name':'dhiru',
+    }
+    return render(request,'students/student_list.html',context)
 
 def student_result (request):
     return render(request,'students/results.html')
@@ -28,6 +33,6 @@ def request_check (request):
 def pass_fail (request):
     context={
         'name' :'dhiru',
-        'marks' : 60,
+        'marks' : 20,
     }
     return render(request,'students/pass.html',context)
