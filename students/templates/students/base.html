@@ -1,18 +1,13 @@
-
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My Game Website</title>
+    <title>{% block title %}My Game Website{% endblock %}</title>
 </head>
 <body>
 
     <h1>My Game Website</h1>
 
-    <nav>
-        <a href="/students/home/">Home</a>
-        <a href="/students/about/">About</a>
-        <a href="/students/contact/">Contact</a>
-    </nav>
+    {% include 'students/navbar.html' %}
 
     <hr>
 
@@ -21,9 +16,9 @@
 
     <hr>
 
-    <footer>
+    {% block footer %}
         <p>Copyright 2026 - My Game Website</p>
-    </footer>
+    {% endblock %}
 
 </body>
 </html>
