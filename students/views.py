@@ -1,13 +1,6 @@
 from django.shortcuts import render
 from django.http import HttpResponse, request
 
-def home (request):
-    if request.method == 'GET':
-        return HttpResponse("u send get request")
-    elif request.method == 'POST':
-        return HttpResponse("u send post request")
-    return HttpResponse("HOME")
-
 def index (request):
     
     return render(request,'students/profile.html')
@@ -36,3 +29,12 @@ def pass_fail (request):
         'marks' : 20,
     }
     return render(request,'students/pass.html',context)
+
+def home(request):
+    return render(request,'students/home.html')
+
+def about(request):
+    return render(request,'students/about.html')
+
+def contact(request):
+    return render(request,'students/contact.html')
