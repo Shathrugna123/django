@@ -1,5 +1,8 @@
-from django.shortcuts import render
+from django.shortcuts import render , redirect
 from django.http import HttpResponse, request
+
+from students.models import Student
+from .forms import StudentForm
 
 def index (request):
     
@@ -38,3 +41,22 @@ def about(request):
 
 def contact(request):
     return render(request,'students/contact.html')
+
+def student_register(request):
+    if request.method == "POST":
+        form = StudentForm(request.POST)
+
+        if form.is_valid():
+            Student.objects.create(
+                name=form.cleaned_data["name"],
+                age=form.cleaned_data["age"],
+                email=form.cleaned_data["email"]
+            )
+            return redirect("student_register")
+
+    else:
+        form = StudentForm()
+
+    return render(request, "students/register.html", {
+        "form": form
+    })
