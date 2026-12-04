@@ -8,6 +8,7 @@ from .forms import StudentForm
 from django.contrib.auth.models import User
 from django.contrib.auth import login, logout
 from django.contrib.auth import authenticate
+
 @login_required
 def index (request):
     
@@ -110,4 +111,4 @@ def user_login(request):
 
 def user_logout(request):
     logout(request)
-    return redirect('home')
+    return HttpResponse("You are logged out")
