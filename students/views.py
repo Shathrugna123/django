@@ -1,5 +1,6 @@
 from django.shortcuts import render , redirect
 from django.http import HttpResponse, request
+from django.contrib.auth.decorators import login_required
 
 from students.models import Student
 from .forms import StudentForm
@@ -7,7 +8,7 @@ from .forms import StudentForm
 from django.contrib.auth.models import User
 from django.contrib.auth import login, logout
 from django.contrib.auth import authenticate
-
+@login_required
 def index (request):
     
     return render(request,'students/profile.html')
@@ -106,3 +107,7 @@ def user_login(request):
         })
 
     return render(request, 'students/login.html')
+
+def user_logout(request):
+    logout(request)
+    return redirect('home')
