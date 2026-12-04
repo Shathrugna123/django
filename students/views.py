@@ -4,6 +4,10 @@ from django.http import HttpResponse, request
 from students.models import Student
 from .forms import StudentForm
 
+from django.contrib.auth.models import User
+from django.contrib.auth import login, logout
+from django.contrib.auth import authenticate
+
 def index (request):
     
     return render(request,'students/profile.html')
@@ -60,3 +64,45 @@ def student_register(request):
     return render(request, "students/register.html", {
         "form": form
     })
+## see this 
+def register(request):
+    if request.method == "POST":
+        username = request.POST['username']
+        email = request.POST['email']
+        password = request.POST['password']
+
+        if User.objects.filter(username=username).exists():
+            return render(request, 'students/register.html', {
+                'error': 'Username already exists!'
+            })
+
+        User.objects.create_user(
+            username=username,
+            email=email,
+            password=password
+        )
+
+        return redirect('register')
+
+    return render(request, 'students/register.html')
+
+def user_login(request):
+    if request.method == "POST":
+        username = request.POST['username']
+        password = request.POST['password']
+
+        user = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if user is not None:
+            login(request, user)
+            return redirect('home')
+
+        return render(request, 'students/login.html', {
+            'error': 'Invalid username or password'
+        })
+
+    return render(request, 'students/login.html')

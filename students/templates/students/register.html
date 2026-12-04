@@ -1,19 +1,14 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Student Registration</title>
-</head>
-<body>
+{% if error %}
+    <p style="color:red">{{ error }}</p>
+{% endif %}
+<h1>Register</h1>
 
-    <h1>Student Registration</h1>
+<form method="POST">
+    {% csrf_token %}
 
-    <form method="POST">
-        {% csrf_token %}
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="password" name="password" placeholder="Password" required>
 
-        {{ form.as_p }}
-
-        <button type="submit">Register</button>
-    </form>
-
-</body>
-</html>
+    <button type="submit">Register</button>
+</form>
