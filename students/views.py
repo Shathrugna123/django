@@ -9,6 +9,10 @@ from django.contrib.auth.models import User
 from django.contrib.auth import login, logout
 from django.contrib.auth import authenticate
 
+from django.views import View
+
+
+
 @login_required
 def index (request):
     
@@ -112,3 +116,8 @@ def user_login(request):
 def user_logout(request):
     logout(request)
     return HttpResponse("You are logged out")
+
+
+class TestView(View):
+    def get (self, request):
+        return HttpResponse("MY first Class-Based View")
