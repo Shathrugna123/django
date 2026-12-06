@@ -1,7 +1,9 @@
 <h1>Student List</h1>
 
 {% for student in students %}
-    <p>{{ student.name }}</p>
+    <a href="{% url 'student_detail' student.pk %}">
+    {{ student.name }}
+</a>
     <p>{{ student.age }}</p>
     <p>{{ student.email }}</p>
     <hr>
