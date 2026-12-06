@@ -16,5 +16,6 @@ urlpatterns = [
 
     path('test/',views.TestView.as_view(),name='test'),
     path('about-cbv/', views.AboutView.as_view(), name='about_cbv'),
+    path('students-cbv/', views.StudentListView.as_view(), name='students_cbv'),
     
 ]

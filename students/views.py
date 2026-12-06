@@ -125,3 +125,18 @@ class TestView(View):
 class AboutView(TemplateView):
     template_name = 'students/about.html'
 
+
+from django.views.generic import ListView
+
+class StudentListView(ListView):
+    model = Student
+    template_name = 'students/student_cbv_list.html'
+    context_object_name = 'students'
+
+    
+from django.views.generic import DetailView
+
+class StudentDetailView(DetailView):
+    model = Student
+    template_name = 'students/student_detail.html'
+    context_object_name = 'student'
