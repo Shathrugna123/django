@@ -133,10 +133,20 @@ class StudentListView(ListView):
     template_name = 'students/student_cbv_list.html'
     context_object_name = 'students'
 
-    
+
 from django.views.generic import DetailView
 
 class StudentDetailView(DetailView):
     model = Student
     template_name = 'students/student_detail.html'
     context_object_name = 'student'
+
+from django.views.generic import CreateView
+
+class StudentCreateView(CreateView):
+    model = Student
+    fields = ['name', 'age', 'email']
+    template_name = 'students/student_create.html'
+    success_url = '/students/students-cbv/'
+
+    

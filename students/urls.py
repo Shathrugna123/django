@@ -18,5 +18,7 @@ urlpatterns = [
     path('about-cbv/', views.AboutView.as_view(), name='about_cbv'),
     path('students-cbv/', views.StudentListView.as_view(), name='students_cbv'),
     path('student/<int:pk>/', views.StudentDetailView.as_view(), name='student_detail'),
+
+    path('student-create/', views.StudentCreateView.as_view(), name='student_create'),
     
 ]
