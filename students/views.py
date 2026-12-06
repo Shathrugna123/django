@@ -156,3 +156,10 @@ class StudentUpdateView(UpdateView):
     fields = ['name', 'age', 'email']
     template_name = 'students/student_update.html'
     success_url = '/students/students-cbv/'
+
+from django.views.generic import DeleteView
+
+class StudentDeleteView(DeleteView):
+    model = Student
+    template_name = 'students/student_confirm_delete.html'
+    success_url = '/students/students-cbv/'

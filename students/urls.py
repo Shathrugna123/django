@@ -21,4 +21,5 @@ urlpatterns = [
 
     path('student-create/', views.StudentCreateView.as_view(), name='student_create'),
     path('student-update/<int:pk>/', views.StudentUpdateView.as_view(), name='student_update'),
+    path('student-delete/<int:pk>/', views.StudentDeleteView.as_view(), name='student_delete')
 ]
