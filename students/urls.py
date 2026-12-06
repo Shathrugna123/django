@@ -15,5 +15,6 @@ urlpatterns = [
     path('logout/',views.user_logout,name='logout'),
 
     path('test/',views.TestView.as_view(),name='test'),
+    path('about-cbv/', views.AboutView.as_view(), name='about_cbv'),
     
 ]

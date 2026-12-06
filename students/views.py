@@ -11,7 +11,7 @@ from django.contrib.auth import authenticate
 
 from django.views import View
 
-
+from django.views.generic import TemplateView
 
 @login_required
 def index (request):
@@ -121,3 +121,7 @@ def user_logout(request):
 class TestView(View):
     def get (self, request):
         return HttpResponse("MY first Class-Based View")
+
+class AboutView(TemplateView):
+    template_name = 'students/about.html'
+
