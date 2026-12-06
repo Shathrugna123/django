@@ -149,4 +149,10 @@ class StudentCreateView(CreateView):
     template_name = 'students/student_create.html'
     success_url = '/students/students-cbv/'
 
-    
+from django.views.generic import UpdateView
+
+class StudentUpdateView(UpdateView):
+    model = Student
+    fields = ['name', 'age', 'email']
+    template_name = 'students/student_update.html'
+    success_url = '/students/students-cbv/'

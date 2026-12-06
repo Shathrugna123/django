@@ -3,6 +3,7 @@
 {% for student in students %}
     <a href="{% url 'student_detail' student.pk %}">
     {{ student.name }}
+    <a href="{% url 'student_update' student.pk %}">Edit</a>
 </a>
     <p>{{ student.age }}</p>
     <p>{{ student.email }}</p>
